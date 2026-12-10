@@ -1,0 +1,341 @@
+/* ==========================================================
+   EN VIVO
+   (se importa desde globals.css)
+   ----------------------------------------------------------
+   1. Página y cabecera
+   2. Reproductor
+   3. Controles
+   4. Columna lateral (ahora al aire)
+   5. Guía de programación
+   6. Estado sin transmisión y aviso
+   ========================================================== */
+
+/* ---------- 1. PÁGINA Y CABECERA ---------- */
+.live-page {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 24px 16px 96px;
+}
+
+.live-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 26px;
+}
+
+.live-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.live-title h1 {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: var(--radius);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #fff;
+  background: linear-gradient(135deg, #ef4444, #f24607);
+  box-shadow: 0 12px 30px -10px rgba(239, 68, 68, 0.7);
+}
+.live-badge i {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: #fff;
+  animation: live-blink 1.2s infinite;
+}
+.live-badge--off {
+  color: var(--foreground);
+  background: var(--pill-bg);
+  border: 1px solid var(--bar-border);
+  box-shadow: none;
+}
+.live-badge--off i { background: currentColor; opacity: 0.5; animation: none; }
+@keyframes live-blink { 50% { opacity: 0.25; } }
+
+.live-clock {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: var(--radius);
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.live-layout {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 1024px) {
+  .live-layout { grid-template-columns: minmax(0, 1fr) 320px; align-items: start; }
+  .live-layout--theater { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- 2. REPRODUCTOR ---------- */
+.live-stage { position: relative; }
+
+.live-glow {
+  position: absolute;
+  inset: -16px;
+  border-radius: var(--radius-lg);
+  pointer-events: none;
+  background: linear-gradient(120deg, var(--brand-pink), var(--brand-purple), var(--brand-blue), var(--brand-orange), var(--brand-pink));
+  background-size: 300% 300%;
+  filter: blur(36px);
+  opacity: 0.38;
+  animation: live-flow 10s ease infinite;
+}
+@keyframes live-flow {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.live-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: #000;
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 30px 70px -22px rgba(0, 0, 0, 0.65);
+}
+.live-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.live-sound {
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: var(--radius);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #fff;
+  background: rgba(10, 7, 20, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(12px);
+  animation: live-pulse 2s infinite;
+}
+@keyframes live-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(242, 7, 137, 0.55); }
+  50% { box-shadow: 0 0 0 10px rgba(242, 7, 137, 0); }
+}
+
+.live-reactions {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  z-index: 6;
+  width: 50px;
+  height: 50px;
+  pointer-events: none;
+}
+.live-reactions span {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  font-size: 1.9rem;
+}
+
+/* ---------- 3. CONTROLES ---------- */
+.live-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 22px;
+  padding: 12px;
+  border-radius: var(--radius-lg);
+}
+.live-spacer { flex: 1; }
+
+.live-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: var(--radius);
+  font-size: 0.84rem;
+  font-weight: 600;
+  background: var(--pill-bg);
+  border: 1px solid var(--bar-border);
+  box-shadow: inset 0 1px 0 var(--glass-highlight);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.live-btn:hover { transform: translateY(-2px); }
+.live-btn:active { transform: scale(0.95); }
+.live-btn--on {
+  color: #fff;
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--brand-pink), var(--brand-purple), var(--brand-blue));
+}
+.live-btn--emoji { width: 42px; height: 42px; padding: 0; font-size: 1.2rem; }
+.live-btn-text { display: none; }
+@media (min-width: 640px) { .live-btn-text { display: inline; } }
+
+/* ---------- 4. COLUMNA LATERAL ---------- */
+.live-side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.live-layout--theater .live-side {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.live-now {
+  position: relative;
+  overflow: hidden;
+  padding: 20px;
+  border-radius: var(--radius-lg);
+}
+.live-now-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: var(--brand-pink);
+}
+.live-now-name {
+  margin-top: 10px;
+  font-size: 1.3rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.live-now-time { margin-top: 4px; font-size: 0.8rem; opacity: 0.6; }
+
+.live-progress {
+  height: 6px;
+  margin-top: 16px;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: var(--pill-hover);
+}
+.live-progress > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--brand-pink), var(--brand-orange));
+  transition: width 1s linear;
+}
+.live-next {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--bar-border);
+  font-size: 0.8rem;
+}
+.live-next small { display: block; opacity: 0.55; margin-bottom: 2px; }
+.live-next b { font-weight: 700; }
+
+.live-ad { display: flex; justify-content: center; }
+
+/* ---------- 5. GUÍA DE PROGRAMACIÓN ---------- */
+.live-guide {
+  margin-top: 40px;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+}
+.guide-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--bar-border);
+}
+.guide-head h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+.guide-head small { opacity: 0.6; font-size: 0.78rem; }
+
+.guide-list { position: relative; max-height: 460px; overflow-y: auto; }
+
+.guide-row {
+  display: grid;
+  grid-template-columns: 70px 1fr auto;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 22px;
+  border-bottom: 1px solid var(--bar-border);
+  transition: background 0.25s ease, opacity 0.25s ease;
+}
+.guide-row:hover { background: var(--pill-hover); }
+.guide-row--past { opacity: 0.45; }
+.guide-row--now {
+  color: #fff;
+  border-bottom-color: transparent;
+  background: linear-gradient(135deg, var(--brand-pink), var(--brand-purple), var(--brand-blue));
+}
+.guide-row--now:hover { background: linear-gradient(135deg, var(--brand-pink), var(--brand-purple), var(--brand-blue)); }
+
+.guide-time { font-weight: 800; font-variant-numeric: tabular-nums; }
+.guide-name b { display: block; font-size: 1rem; }
+.guide-name small { font-size: 0.75rem; opacity: 0.7; }
+.guide-tag {
+  padding: 4px 10px;
+  border-radius: var(--radius);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* ---------- 6. SIN TRANSMISIÓN Y AVISO ---------- */
+.live-offline {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  aspect-ratio: 16 / 9;
+  padding: 24px;
+  text-align: center;
+  border-radius: var(--radius-lg);
+}
+.live-offline h2 { font-size: 1.4rem; font-weight: 800; }
+.live-offline p { opacity: 0.65; font-size: 0.9rem; max-width: 26rem; }
+
+.live-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 90;
+  transform: translateX(-50%);
+  padding: 12px 22px;
+  border-radius: var(--radius);
+  font-size: 0.85rem;
+  font-weight: 600;
+}

@@ -1,0 +1,277 @@
+/* ==========================================================
+   NAVBAR — BARRA FLOTANTE LIQUID GLASS
+   (se importa desde globals.css)
+   ----------------------------------------------------------
+   1. Contenedor flotante
+   2. Fila principal
+   3. Logo
+   4. Enlaces desktop
+   5. Acciones (en vivo, redes, tema, admin, menú)
+   6. Menú mobile
+   ========================================================== */
+
+
+/* ==========================================================
+   1. CONTENEDOR FLOTANTE
+   ========================================================== */
+.nav-shell {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  width: 100%;
+  padding: 10px 10px 12px;
+  pointer-events: none; /* los lados vacíos no bloquean clics */
+}
+
+@media (min-width: 640px) {
+  .nav-shell { padding: 14px 20px 14px; }
+}
+
+.nav-bar {
+  pointer-events: auto;
+  position: relative;
+  max-width: 80rem;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(120% 140% at 0% 0%, var(--glass-sheen), transparent 55%),
+    var(--bar-bg);
+  border: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: blur(26px) saturate(180%);
+  backdrop-filter: blur(26px) saturate(180%);
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    0 18px 44px -14px var(--glass-shadow);
+}
+
+
+/* ==========================================================
+   2. FILA PRINCIPAL
+   ========================================================== */
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 72px;
+  padding: 8px 14px;
+}
+
+@media (min-width: 640px) {
+  .nav-inner { min-height: 80px; padding: 8px 22px; gap: 24px; }
+}
+
+
+/* ==========================================================
+   3. LOGO
+   ========================================================== */
+.nav-logo {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+.nav-logo:hover {
+  transform: scale(1.05);
+  filter: drop-shadow(0 8px 18px color-mix(in srgb, var(--brand-pink) 45%, transparent));
+}
+
+
+/* ==========================================================
+   4. ENLACES DESKTOP
+   ========================================================== */
+.nav-links {
+  display: none;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+@media (min-width: 1024px) {
+  .nav-links { display: flex; }
+}
+
+.nav-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 20px;
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+  font-weight: 500;
+  white-space: nowrap;
+  color: color-mix(in srgb, var(--foreground) 70%, transparent);
+  transition: color 0.25s ease, background 0.25s ease;
+}
+.nav-link:hover {
+  color: var(--foreground);
+  background: var(--pill-hover);
+}
+.nav-link[aria-current="page"] {
+  color: var(--foreground);
+  font-weight: 600;
+}
+.nav-link[aria-current="page"]:hover {
+  background: transparent;
+}
+
+/* Fondo animado del enlace activo */
+.nav-link-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+  background: var(--pill-active-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    0 8px 22px -10px var(--glass-shadow);
+}
+
+.nav-link-label {
+  position: relative;
+  z-index: 1;
+}
+
+.nav-dot {
+  position: relative;
+  z-index: 1;
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  background: var(--brand-pink);
+  box-shadow: 0 0 10px var(--brand-pink);
+}
+
+
+/* ==========================================================
+   5. ACCIONES
+   ========================================================== */
+.nav-actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-socials {
+  display: none;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-sep {
+  display: none;
+  width: 1px;
+  height: 26px;
+  background: var(--bar-border);
+}
+
+@media (min-width: 640px) {
+  .nav-socials { display: flex; }
+  .nav-sep { display: block; }
+}
+
+/* Botón cuadrado suave (redes, tema, admin, menú) */
+.nav-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius);
+  color: color-mix(in srgb, var(--foreground) 78%, transparent);
+  background: var(--pill-bg);
+  border: 1px solid var(--bar-border);
+  box-shadow: inset 0 1px 0 var(--glass-highlight);
+  transition: transform 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.nav-icon:hover {
+  color: var(--foreground);
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--brand-pink) 45%, var(--bar-border));
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    0 10px 22px -10px var(--glass-shadow);
+}
+
+/* Botón de menú: solo en pantallas chicas */
+@media (min-width: 1024px) {
+  .nav-icon.nav-menu-btn { display: none; }
+}
+
+/* Etiqueta EN VIVO */
+.nav-live {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: var(--radius);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #dc2626;
+  background: rgba(239, 68, 68, 0.14);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  box-shadow: 0 0 22px rgba(239, 68, 68, 0.18);
+  transition: background 0.25s ease, box-shadow 0.25s ease;
+}
+.nav-live:hover {
+  background: rgba(239, 68, 68, 0.24);
+  box-shadow: 0 0 28px rgba(239, 68, 68, 0.3);
+}
+.dark .nav-live { color: #fff; }
+
+.nav-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: #ef4444;
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.9);
+  animation: nav-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes nav-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+@media (min-width: 640px) {
+  .nav-live { display: flex; }
+}
+
+
+/* ==========================================================
+   6. MENÚ MOBILE
+   ========================================================== */
+.nav-mobile {
+  border-top: 1px solid var(--bar-border);
+}
+
+@media (min-width: 1024px) {
+  .nav-mobile { display: none; }
+}
+
+.nav-mobile-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px 16px;
+}
+
+.nav-mobile .nav-link {
+  padding: 14px 16px;
+}
+
+.nav-mobile-socials {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 16px 4px 0;
+  border-top: 1px solid var(--bar-border);
+}

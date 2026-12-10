@@ -1,0 +1,243 @@
+/* ==========================================================
+   PORTADA (HERO)
+   (se importa desde globals.css)
+   ----------------------------------------------------------
+   1. Contenedor e imagen
+   2. Contenido
+   3. Botones
+   4. Tarjeta "ahora al aire"
+   5. Indicador de scroll
+   ========================================================== */
+
+/* ---------- 1. CONTENEDOR E IMAGEN ---------- */
+.hero {
+  position: relative;
+  display: flex;
+  min-height: 100vh;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  margin-top: -120px; /* la foto empieza detras del navbar */
+  padding: 190px 20px 150px;
+}
+
+.hero-media {
+  position: absolute;
+  inset: 0;
+  -webkit-mask-image: linear-gradient(to bottom,
+    transparent 0%, #000 7%, #000 46%,
+    rgba(0, 0, 0, 0.88) 56%, rgba(0, 0, 0, 0.62) 67%,
+    rgba(0, 0, 0, 0.34) 78%, rgba(0, 0, 0, 0.12) 90%, transparent 100%);
+  mask-image: linear-gradient(to bottom,
+    transparent 0%, #000 7%, #000 46%,
+    rgba(0, 0, 0, 0.88) 56%, rgba(0, 0, 0, 0.62) 67%,
+    rgba(0, 0, 0, 0.34) 78%, rgba(0, 0, 0, 0.12) 90%, transparent 100%);
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(80% 65% at 50% 45%, rgba(10, 7, 20, 0.1), rgba(10, 7, 20, 0.78)),
+    linear-gradient(to bottom, rgba(10, 7, 20, 0.7), rgba(10, 7, 20, 0.3) 40%, rgba(10, 7, 20, 0.6));
+}
+.hero-tint {
+  position: absolute;
+  inset: 0;
+  opacity: 0.22;
+  mix-blend-mode: overlay;
+  background: linear-gradient(135deg, var(--brand-pink), var(--brand-purple), var(--brand-blue));
+}
+/* ---------- 2. CONTENIDO ---------- */
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  max-width: 56rem;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.hero-logo {
+  margin-bottom: 22px;
+  filter: drop-shadow(0 18px 40px rgba(242, 7, 137, 0.45));
+}
+
+.hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 22px;
+  padding: 8px 18px;
+  border-radius: var(--radius);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.hero-dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  background: #ff4d4d;
+  box-shadow: 0 0 10px #ff4d4d;
+}
+.hero-dot::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: 9999px;
+  border: 1px solid #ff4d4d;
+  animation: hero-ping 1.8s ease-out infinite;
+}
+@keyframes hero-ping {
+  0% { transform: scale(0.6); opacity: 0.9; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+
+.hero h1 {
+  font-size: clamp(2.4rem, 7vw, 5rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: #fff;
+  text-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
+}
+
+.hero-sub {
+  max-width: 36rem;
+  margin-top: 18px;
+  font-size: clamp(0.95rem, 2vw, 1.1rem);
+  color: rgba(255, 255, 255, 0.78);
+}
+
+/* ---------- 3. BOTONES ---------- */
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 34px;
+}
+
+.hero-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 28px;
+  border-radius: var(--radius);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #fff;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+.hero-btn:hover { transform: translateY(-3px) scale(1.02); }
+.hero-btn:active { transform: scale(0.97); }
+
+.hero-btn--live {
+  background: linear-gradient(135deg, #ff3d3d, var(--brand-red), var(--brand-pink));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 18px 44px -14px rgba(242, 70, 7, 0.85);
+}
+.hero-btn--live:hover { filter: brightness(1.1); }
+.hero-btn--live .hero-dot { background: #fff; box-shadow: 0 0 10px #fff; }
+.hero-btn--live .hero-dot::after { border-color: #fff; }
+
+.hero-btn--glass {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+.hero-btn--glass:hover { background: rgba(255, 255, 255, 0.18); }
+
+/* ---------- 4. TARJETA AHORA AL AIRE ---------- */
+.hero-now {
+  display: block;
+  width: min(100%, 26rem);
+  margin-top: 36px;
+  padding: 14px 18px;
+  text-align: left;
+  border-radius: var(--radius-lg);
+  color: #fff;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 20px 50px -20px rgba(0, 0, 0, 0.6);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+.hero-now:hover { transform: translateY(-3px); background: rgba(255, 255, 255, 0.11); }
+
+.hero-now-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  color: rgba(255, 255, 255, 0.7);
+}
+.hero-now b {
+  display: block;
+  margin-top: 6px;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+.hero-now small { font-size: 0.75rem; color: rgba(255, 255, 255, 0.6); }
+
+.hero-bar {
+  height: 4px;
+  margin-top: 12px;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.15);
+}
+.hero-bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--brand-pink), var(--brand-orange));
+  transition: width 1s linear;
+}
+
+/* ---------- 5. INDICADOR DE SCROLL ---------- */
+.hero-scroll {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  z-index: 2;
+  transform: translateX(-50%);
+  color: rgba(255, 255, 255, 0.7);
+  animation: hero-bounce 2s ease-in-out infinite;
+}
+@keyframes hero-bounce {
+  0%, 100% { transform: translate(-50%, 0); }
+  50% { transform: translate(-50%, 8px); }
+}
+
+/* ---------- BRUMA INFERIOR ---------- */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 1;
+  height: 48%;
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 85%);
+  mask-image: linear-gradient(to bottom, transparent, #000 85%);
+}

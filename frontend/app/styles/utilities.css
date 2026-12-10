@@ -1,0 +1,41 @@
+/* ==========================================================
+   UTILIDADES COMPARTIDAS
+   (se importa desde globals.css)
+   ========================================================== */
+
+/* Texto con degradado (no usar junto a .gradient-brand) */
+.text-gradient-brand {
+  background: linear-gradient(135deg, var(--brand-pink), #a855f7, #6366f1);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.text-gradient-warm {
+  background: linear-gradient(135deg, var(--brand-orange), var(--brand-red), var(--brand-pink));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* Carga con brillo */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--pill-bg);
+  border: 1px solid var(--bar-border);
+}
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, var(--glass-highlight), transparent);
+  opacity: 0.35;
+  animation: skeleton-move 1.4s infinite;
+}
+@keyframes skeleton-move {
+  100% { transform: translateX(100%); }
+}

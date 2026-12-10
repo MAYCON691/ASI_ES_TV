@@ -1,0 +1,195 @@
+/* ==========================================================
+   COTIZACIÓN DEL DÓLAR — estilo guía de TV
+   (se importa desde globals.css)
+   ========================================================== */
+
+.dolar-card {
+  width: 100%;
+  max-width: 28rem;
+  padding: 18px;
+  border-radius: var(--radius-lg);
+}
+
+/* ---------- Cabecera ---------- */
+.dolar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.dolar-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.dolar-title svg { color: var(--brand-orange); }
+
+.dolar-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.7rem;
+  opacity: 0.65;
+}
+.dolar-live {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: #22c55e;
+  box-shadow: 0 0 8px #22c55e;
+  animation: dolar-blink 1.8s infinite;
+}
+@keyframes dolar-blink { 50% { opacity: 0.35; } }
+
+.dolar-refresh {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius);
+  background: var(--pill-bg);
+  border: 1px solid var(--bar-border);
+  transition: transform 0.25s ease;
+}
+.dolar-refresh:hover { transform: rotate(40deg); }
+
+/* ---------- Filas ---------- */
+.dolar-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.dolar-row {
+  display: grid;
+  grid-template-columns: 44px 1fr 78px 78px;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 14px;
+  text-align: left;
+  border-radius: var(--radius);
+  background: var(--pill-bg);
+  border: 1px solid var(--bar-border);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+.dolar-row:hover { transform: translateY(-2px); }
+
+.dolar-row--on {
+  color: #fff;
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--brand-pink), var(--brand-purple), var(--brand-blue));
+  box-shadow: 0 14px 30px -12px color-mix(in srgb, var(--brand-pink) 70%, transparent);
+}
+
+.dolar-ico {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius);
+  font-weight: 800;
+  font-size: 1.1rem;
+  background: var(--pill-hover);
+}
+.dolar-row--on .dolar-ico { background: rgba(255, 255, 255, 0.22); }
+
+.dolar-name b { display: block; font-size: 0.95rem; }
+.dolar-name small { font-size: 0.68rem; opacity: 0.65; }
+
+.dolar-col { display: flex; flex-direction: column; text-align: right; }
+.dolar-col small {
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  opacity: 0.6;
+}
+.dolar-col b {
+  font-size: 1.2rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 420px) {
+  .dolar-row { grid-template-columns: 38px 1fr 62px 62px; gap: 8px; padding: 10px; }
+  .dolar-ico { width: 38px; height: 38px; }
+  .dolar-col b { font-size: 1rem; }
+}
+
+/* ---------- Brecha ---------- */
+.dolar-gap {
+  margin-top: 10px;
+  font-size: 0.72rem;
+  opacity: 0.65;
+  text-align: center;
+}
+
+/* ---------- Convertidor ---------- */
+.dolar-conv {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  background: var(--pill-bg);
+  border: 1px solid var(--bar-border);
+}
+.dolar-conv label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+  font-weight: 700;
+}
+.dolar-conv input {
+  width: 100%;
+  min-width: 0;
+  background: transparent;
+  outline: none;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: inherit;
+  font-variant-numeric: tabular-nums;
+}
+.dolar-swap {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: var(--radius);
+  background: var(--pill-hover);
+  transition: transform 0.3s ease;
+}
+.dolar-swap:hover { transform: rotate(180deg); }
+.dolar-result {
+  flex: 1;
+  text-align: right;
+  font-weight: 800;
+  font-size: 1.05rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Estado de error ---------- */
+.dolar-error {
+  margin-top: 14px;
+  padding: 18px;
+  text-align: center;
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+.dolar-error button {
+  margin-top: 10px;
+  padding: 8px 16px;
+  border-radius: var(--radius);
+  font-weight: 700;
+  background: var(--pill-bg);
+  border: 1px solid var(--bar-border);
+}
