@@ -1,6 +1,12 @@
-import { redirect } from "next/navigation";
+"use client";
 
-// La programación ahora vive dentro de /en-vivo (Guía de hoy).
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
+
 export default function ProgramacionPage() {
-  redirect("/en-vivo");
+  const router = useRouter();
+  useEffect(() => {
+    router.replace("/en-vivo/");
+  }, [router]);
+  return null;
 }

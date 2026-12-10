@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { useParams } from "next/navigation";
+import { Suspense, useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import Navbar from "@/components/Navbar";
@@ -12,17 +12,21 @@ function getYoutubeEmbedUrl(url: string) {
   return match ? `https://www.youtube.com/embed/${match[1]}` : null;
 }
 
-export default function NoticiaDetallePage() {
-  const params = useParams();
+function NoticiaDetalle() {
+  const id = useSearchParams().get("id");
   const [noticia, setNoticia] = useState<any>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    apiFetch(`/api/noticias.php?id=${params.id}`)
+    if (!id) {
+      setLoading(false);
+      return;
+    }
+    apiFetch(`/api/noticias.php?id=${id}`)
       .then(setNoticia)
       .catch(() => {})
       .finally(() => setLoading(false));
-  }, [params.id]);
+  }, [id]);
 
   return (
     <main>
@@ -81,5 +85,13 @@ export default function NoticiaDetallePage() {
         )}
       </article>
     </main>
+  );
+}
+
+export default function NoticiaDetallePage() {
+  return (
+    <Suspense fallback={<main><p className="p-10 opacity-60">Cargando...</p></main>}>
+      <NoticiaDetalle />
+    </Suspense>
   );
 }

@@ -4,7 +4,7 @@ import { API_URL } from "@/lib/api";
 export default function NoticiaCard({ noticia, destacada = false }: { noticia: any; destacada?: boolean }) {
   return (
     <Link
-      href={`/noticias/${noticia.id}`}
+      href={`/noticias/ver/?id=${noticia.id}`}
       className={`glass group flex flex-col overflow-hidden transition hover:-translate-y-1 ${
         destacada ? "sm:col-span-2 sm:row-span-2" : ""
       }`}
